@@ -1,0 +1,121 @@
+.loading-back {
+  width: 100px;
+  height: 20px;
+  border-radius: 6px;
+
+  margin-bottom: 1.5rem;
+}
+
+.loading-image {
+  width: 100%;
+  height: 100%;
+}
+
+.loading-category {
+  width: 90px;
+  height: 14px;
+
+  border-radius: 6px;
+}
+
+.loading-title {
+  width: 80%;
+  height: 34px;
+
+  margin-top: 1rem;
+
+  border-radius: 8px;
+}
+
+.loading-price {
+  width: 180px;
+  height: 42px;
+
+  margin-top: 1.25rem;
+
+  border-radius: 8px;
+}
+
+.loading-installments {
+  width: 150px;
+  height: 18px;
+
+  margin-top: 1rem;
+
+  border-radius: 6px;
+}
+
+.loading-stock {
+  width: 130px;
+  height: 18px;
+
+  margin-top: 1rem;
+
+  border-radius: 6px;
+}
+
+.loading-selectors {
+  display: flex;
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+}
+
+.loading-select {
+  flex: 1;
+  height: 48px;
+
+  border-radius: 10px;
+}
+
+.loading-button {
+  width: 100%;
+  height: 52px;
+
+  border-radius: 10px;
+}
+
+.loading-benefit {
+  width: 100%;
+  height: 18px;
+
+  border-radius: 6px;
+}
+
+.loading-accordion {
+  width: 100%;
+  height: 58px;
+
+  border-radius: 12px;
+
+  margin-bottom: 1rem;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 25%,
+    #e5e7eb 50%,
+    #f1f5f9 75%
+  );
+
+  background-size: 200% 100%;
+
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .loading-selectors {
+    flex-direction: column;
+  }
+}

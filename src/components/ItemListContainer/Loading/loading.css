@@ -1,0 +1,109 @@
+.loading-item {
+  list-style: none;
+  background: var(--color-surface);
+  border-radius: 14px;
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.loading-content {
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loading-name {
+  height: 18px;
+  width: 90%;
+  border-radius: 6px;
+}
+
+.loading-price {
+  height: 24px;
+  width: 45%;
+  border-radius: 6px;
+}
+
+.loading-installments {
+  height: 12px;
+  width: 70%;
+  border-radius: 6px;
+}
+
+.loading-shipping {
+  height: 12px;
+  width: 50%;
+  border-radius: 6px;
+}
+
+.loading-button {
+  margin-top: 12px;
+
+  height: 42px;
+  width: 100%;
+
+  border-radius: 10px;
+}
+
+.loading-title {
+  width: 320px;
+  height: 42px;
+
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.loading-subtitle {
+  width: 220px;
+  height: 18px;
+
+  border-radius: 8px;
+
+  margin: 12px auto 0;
+}
+
+/* Skeleton */
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+
+  background: #ececec;
+}
+
+.shimmer::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
