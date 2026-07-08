@@ -10,6 +10,7 @@ import {
   FiStar,
   FiShield,
 } from "react-icons/fi";
+import heroChaqueta from "../../assets/products/hero-chaqueta.png";
 
 function Home() {
   const whatsappLink = "https://wa.me/5493426281706?text=Hola,%20quiero%20solicitar%20una%20chaqueta%20personalizada.";
@@ -48,7 +49,7 @@ function Home() {
 
         <div className="hero-image">
           <img
-            src="./src/assets/products/hero-chaqueta.png"
+            src={heroChaqueta}
             alt="Chaqueta escolar personalizada"
           />
         </div>
