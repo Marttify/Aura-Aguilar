@@ -48,7 +48,7 @@ function Home() {
 
         <div className="hero-image">
           <img
-            src="src/assets/products/hero-chaqueta.png"
+            src="./src/assets/products/hero-chaqueta.png"
             alt="Chaqueta escolar personalizada"
           />
         </div>
