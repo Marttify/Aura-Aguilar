@@ -3,10 +3,17 @@ import {useEffect, useState} from "react";
 import {FiTruck, FiRefreshCcw, FiCreditCard, FiArrowLeft} from "react-icons/fi";
 import {FaWhatsapp} from "react-icons/fa";
 import ItemDetailsLoading from "./Loading/ItemDetailsLoading";
-import {getProducts} from "../../data/products";
 import {useCart} from "../../context/CartContext";
 import Error from "../Error/Error";
 import "./itemdetails.css";
+import {
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
+import {doc, getDoc} from "firebase/firestore";
+import {db} from "../../../firebase";
 
 function ItemDetails() {
   const {productId} = useParams();
@@ -23,23 +30,30 @@ function ItemDetails() {
 
   useEffect(() => {
     setIsLoading(true);
+    setError(null);
 
-    getProducts()
-      .then((data) => {
-        const foundProduct = data.find(
-          (p) => p.id === Number(productId)
-        );
+    const productsRef = collection(db, "products");
+    const q = query(productsRef, where("id", "==", Number(productId)));
 
-        if (!foundProduct) {
+    getDocs(q)
+      .then((snapshot) => {
+
+        if (snapshot.empty) {
           throw new Error("Producto no encontrado");
         }
 
-        setProduct(foundProduct);
-        setSelectedSize(foundProduct.sizes?.[0] || "");
-        setSelectedColor(foundProduct.colors?.[0] || "");
+        const data = {
+          id: snapshot.docs[0].id,
+          ...snapshot.docs[0].data(),
+        };
+
+        setProduct(data);
+        setSelectedSize(data.sizes?.[0] || "");
+        setSelectedColor(data.colors?.[0] || "");
       })
       .catch((err) => setError(err.message))
       .finally(() => setIsLoading(false));
+
   }, [productId]);
 
   if (isLoading) return <ItemDetailsLoading />;

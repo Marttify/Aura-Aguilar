@@ -1,16 +1,89 @@
-# React + Vite
+# Aura E-commerce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web de e-commerce desarrollada con **React**, **Vite** y **Firebase**.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Antes de comenzar, asegúrate de tener instalado:
 
-## React Compiler
+* Node.js (versión 18 o superior)
+* npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Instalación
 
-## Expanding the ESLint configuration
+1. Clonar el repositorio:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone <URL_DEL_REPOSITORIO>
+```
+
+2. Ingresar a la carpeta del proyecto:
+
+```bash
+cd nombre-del-proyecto
+```
+
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+## Configuración de Firebase
+
+Crear un archivo `.env` en la raíz del proyecto y completar las variables correspondientes:
+
+```env
+VITE_API_KEY=
+VITE_AUTH_DOMAIN=
+VITE_PROJECT_ID=
+VITE_STORAGE_BUCKET=
+VITE_MESSAGING_SENDER_ID=
+VITE_APP_ID=
+VITE_MEASUREMENT_ID=
+```
+
+## Cargar productos
+
+El proyecto incluye un script de **Node.js** para cargar los productos iniciales en Firebase.
+
+Ubicarse en la carpeta donde se encuentra el archivo y ejecutar:
+
+```bash
+node uploadProducts.js
+```
+
+> Reemplazar `archivo.js` por el nombre del archivo correspondiente.
+
+## Iniciar el proyecto
+
+Ejecutar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+Luego abrir el navegador en la dirección que mostrará Vite, generalmente:
+
+```
+http://localhost:5173
+```
+
+## Funcionalidades
+
+* Listado de productos.
+* Filtrado por categorías.
+* Detalle de cada producto.
+* Carrito de compras.
+* Checkout.
+* Generación de órdenes en Firebase.
+* Consulta de productos por WhatsApp.
+
+## Tecnologías utilizadas
+
+* React
+* React Router
+* Firebase Firestore
+* Vite
+* CSS
+* React Icons

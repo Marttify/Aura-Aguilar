@@ -54,6 +54,15 @@ const NavBar = () => {
               {category.label}
             </NavLink>
           ))}
+
+          <NavLink
+            to="/orders"
+            className={({isActive}) =>
+              isActive ? "category active" : "category"
+            }
+          >
+            Órdenes
+          </NavLink>
         </div>
 
         <Link to="/cart" className="cart-link">
@@ -62,9 +71,8 @@ const NavBar = () => {
             <span className="cart-badge">{totalItems}</span>
           )}
         </Link>
-        
-      </div>
 
+      </div>
     </nav>
   );
 };

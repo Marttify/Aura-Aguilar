@@ -3,7 +3,7 @@ import {Link} from "react-router";
 import {useCart} from "../../context/CartContext";
 import EmptyCart from "../../components/EmtyCart/EmtyCart";
 import "./cart.css";
-
+import {useNavigate} from "react-router";
 
 function Cart() {
   const {
@@ -13,7 +13,17 @@ function Cart() {
     decreaseQuantity,
     removeFromCart,
     clearCart,
+    createOrder
   } = useCart();
+  const navigate = useNavigate();
+
+  const handleCheckout = async () => {
+    const orderId = await createOrder();
+
+    if (orderId) {
+      navigate(`/order/${orderId}`);
+    }
+  };
 
   const total = cart.reduce(
     (acc, item) => acc + item.price * item.quantity,
@@ -47,7 +57,7 @@ function Cart() {
                 </Link>
 
                 <div className="cart-item-info">
-                  <h3>{item.name}</h3>
+                  <h3>{item.name} - {item.selectedSize}</h3>
 
                   <p className="cart-item-price">
                     {(item.price ?? 0).toLocaleString("es-AR", {
@@ -119,7 +129,10 @@ function Cart() {
               Vaciar carrito
             </button>
 
-            <button className="checkout-btn">
+            <button
+              className="checkout-btn"
+              onClick={handleCheckout}
+            >
               Finalizar compra
             </button>
           </aside>
